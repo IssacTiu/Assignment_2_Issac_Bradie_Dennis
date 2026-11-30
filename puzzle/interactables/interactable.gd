@@ -1,3 +1,4 @@
+class_name Interactable
 extends Node3D
 
 @export var current_position: Vector2
@@ -13,17 +14,17 @@ func _physics_process(_delta: float) -> void:
 		facing = facing_normal.dot(get_viewport().get_camera_3d().project_ray_normal($InputPivot.global_position)) < 0
 	else:
 		facing = true
-	if facing and Camera.is_following():
-		_show_click_area()
+	if facing and Camera.is_following() and get_parent_node_3d() == NavigationManager.current_room:
+		show_click_area()
 	else:
-		_hide_click_area()
+		hide_click_area()
 
-func _show_click_area() -> void:
+func show_click_area() -> void:
 	enabled = true
 	$InputPivot/ClickArea.mouse_default_cursor_shape = 2
 	$InputPivot/ClickArea.visible = true
 
-func _hide_click_area() -> void:
+func hide_click_area() -> void:
 	enabled = false
 	$InputPivot/ClickArea.mouse_default_cursor_shape = 0
 	$InputPivot/ClickArea.visible = false

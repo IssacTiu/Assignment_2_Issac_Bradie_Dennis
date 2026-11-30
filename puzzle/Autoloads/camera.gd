@@ -43,14 +43,14 @@ func _physics_process(delta: float) -> void:
 			if _transforms_are_close(%Camera3D.global_transform, travel_start):
 				_end_return()
 
-func move_to_transform(transform: Transform3D) -> void:
+func move_to_transform(t: Transform3D) -> void:
 	if state != State.FOLLOW:
 		return
 	saved_target_position = target.position
 	saved_target_basis = target.basis
 	saved_zoom_height = zoom_height
 	travel_start = %Camera3D.global_transform
-	lock_transform = transform
+	lock_transform = t
 	state = State.MOVING_TO_LOCK
 
 func is_following() -> bool:
@@ -89,13 +89,13 @@ func _set_camera(x: float, y: float, height: float, size: float):
 	%Camera3D.projection = Camera3D.PROJECTION_PERSPECTIVE
 
 func _rotate_camera() -> void:
-	var to_target_rot = target.rotation - %Pivot.rotation
-	if to_target_rot != Vector3.ZERO:
-		var q  = Quaternion(%Pivot.transform.basis)
-		var tq = Quaternion(target.basis)
-		%Pivot.transform.basis = Basis(q.slerp(tq, rotate_delay))
-	else:
-		target.rotation = %Pivot.rotation
+	var target_q: Quaternion = target.basis.orthonormalized().get_rotation_quaternion()
+	target.basis = Basis(target_q)
+	var pivot_q: Quaternion = %Pivot.transform.basis.orthonormalized().get_rotation_quaternion()
+	if pivot_q.angle_to(target_q) < deg_to_rad(0.5):
+		%Pivot.transform.basis = Basis(target_q) # snap cleanly
+		return
+	%Pivot.transform.basis = Basis(pivot_q.slerp(target_q, rotate_delay))
 
 func _move_camera(delta: float) -> void:
 	var to_target_pos = target.position - %Pivot.position

@@ -19,14 +19,15 @@ material = SubResource("StandardMaterial3D_85wyb")
 [node name="Door" type="Node3D" unique_id=687976286]
 script = ExtResource("1_ba8gm")
 
-[node name="Pivot" type="Control" parent="." unique_id=1406652341]
+[node name="InputPivot" type="Control" parent="." unique_id=1406652341]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="ClickArea" type="Panel" parent="Pivot" unique_id=471685647]
+[node name="ClickArea" type="TextureButton" parent="InputPivot" unique_id=1138696113]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -59,3 +60,5 @@ mesh = SubResource("PlaneMesh_1hrom")
 transform = Transform3D(-0.25, 0, 0, 0, 1, 0, 0, 0, -0.25, 0, -1, -0.5)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_n6j6q")
+
+[connection signal="pressed" from="InputPivot/ClickArea" to="." method="_on_click_area_pressed"]
