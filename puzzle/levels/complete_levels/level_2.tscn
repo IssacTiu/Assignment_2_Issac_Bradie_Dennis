@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b4s11tjiln005"]
+
+[ext_resource type="PackedScene" uid="uid://bs5rv4t33r8jy" path="res://levels/level_building/room.tscn" id="1_qde5p"]
+[ext_resource type="PackedScene" uid="uid://dmxkjsqydnn1p" path="res://model assets/Screen.glb" id="2_0t0qy"]
+[ext_resource type="PackedScene" uid="uid://c0cwlyhj7xp4r" path="res://model assets/Terminal.glb" id="2_x3ssn"]
+[ext_resource type="PackedScene" uid="uid://y3wpq1p55ur0" path="res://model assets/FileCabinet.glb" id="3_of15y"]
+[ext_resource type="PackedScene" uid="uid://d3jj3cq71535q" path="res://levels/level_building/door.tscn" id="4_y2ylq"]
+[ext_resource type="PackedScene" uid="uid://dwr0sqtmmbjdq" path="res://levels/level_building/ladder.tscn" id="6_of15y"]
+
+[node name="Level" type="Node" unique_id=908179054]
+
+[node name="File 1" parent="." unique_id=1295871121 instance=ExtResource("1_qde5p")]
+transform = Transform3D(-3.059797e-08, 0, 0.8, 0, 1, 0, -0.7, 0, -3.4969112e-08, 0, 0, -9)
+
+[node name="Screen" parent="File 1" unique_id=623003041 instance=ExtResource("2_0t0qy")]
+transform = Transform3D(1.8733452e-07, 0, 1.4285715, 0, 1, 0, -1.25, 0, 1.6391769e-07, 2.8349228, 1, -1.6893029)
+
+[node name="FileCabinet" parent="File 1" unique_id=315343294 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, 0)
+
+[node name="FileCabinet2" parent="File 1" unique_id=351052924 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, 0.66491216)
+
+[node name="FileCabinet3" parent="File 1" unique_id=1120539726 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, -0.67697436)
+
+[node name="Door" parent="File 1" unique_id=687976286 node_paths=PackedStringArray("next_room") instance=ExtResource("4_y2ylq")]
+transform = Transform3D(-6.244484e-08, 0, 1.4285715, 0, 1, 0, -1.25, 0, -5.4639237e-08, -2.8571434, 1, 0)
+next_room = NodePath("../../Start")
+
+[node name="Ladder" parent="File 1" unique_id=295002153 node_paths=PackedStringArray("next_room") instance=ExtResource("6_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.6183033, 1.4742167, 2.5)
+next_room = NodePath("../../File 2")
+
+[node name="File 2" parent="." unique_id=2125758318 instance=ExtResource("1_qde5p")]
+transform = Transform3D(-3.059797e-08, 0, 0.8, 0, 1, 0, -0.7, 0, -3.4969112e-08, 0, 4, -9)
+
+[node name="Screen" parent="File 2" unique_id=1357948540 instance=ExtResource("2_0t0qy")]
+transform = Transform3D(1.8733452e-07, 0, 1.4285715, 0, 1, 0, -1.25, 0, 1.6391769e-07, 2.8349228, 1, -1.6893029)
+
+[node name="FileCabinet" parent="File 2" unique_id=1490348834 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, 0)
+
+[node name="FileCabinet2" parent="File 2" unique_id=822395354 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, 0.66491216)
+
+[node name="FileCabinet3" parent="File 2" unique_id=234452394 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, -0.67697436)
+
+[node name="Ladder" parent="File 2" unique_id=1277090813 node_paths=PackedStringArray("next_room") instance=ExtResource("6_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.6183033, 1.4742167, 2.5)
+next_room = NodePath("../../File 1")
+
+[node name="Ladder2" parent="File 2" unique_id=1279637673 node_paths=PackedStringArray("next_room") instance=ExtResource("6_of15y")]
+transform = Transform3D(1.2499999, 0, 7.805607e-09, 0, 0.99999994, 0, 7.805605e-09, 0, 1.4285713, 1.1897316, 1.4742165, -2.7631311)
+next_room = NodePath("../../File 3")
+
+[node name="File 3" parent="." unique_id=1300724862 instance=ExtResource("1_qde5p")]
+transform = Transform3D(-3.059797e-08, 0, 0.8, 0, 1, 0, -0.7, 0, -3.4969112e-08, 0, 8, -9)
+
+[node name="Screen" parent="File 3" unique_id=1008247341 instance=ExtResource("2_0t0qy")]
+transform = Transform3D(1.8733452e-07, 0, 1.4285715, 0, 1, 0, -1.25, 0, 1.6391769e-07, 2.8349228, 1, -1.6893029)
+
+[node name="FileCabinet" parent="File 3" unique_id=744745643 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, 0)
+
+[node name="FileCabinet2" parent="File 3" unique_id=108014580 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, 0.66491216)
+
+[node name="FileCabinet3" parent="File 3" unique_id=823029307 instance=ExtResource("3_of15y")]
+transform = Transform3D(-6.244484e-08, 0, -1.4285715, 0, 1, 0, 1.25, 0, -5.4639237e-08, 2.4230995, 0, -0.67697436)
+
+[node name="Ladder2" parent="File 3" unique_id=177277019 node_paths=PackedStringArray("next_room") instance=ExtResource("6_of15y")]
+transform = Transform3D(1.2499999, 0, 7.805607e-09, 0, 0.99999994, 0, 7.805605e-09, 0, 1.4285713, 1.1897316, 1.4742165, -2.7631311)
+next_room = NodePath("../../File 2")
+
+[node name="Start" parent="." unique_id=582771126 instance=ExtResource("1_qde5p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+level_start = true
+
+[node name="Terminal" parent="Start" unique_id=2108467538 instance=ExtResource("2_x3ssn")]
+transform = Transform3D(-0.6, 0, 5.2453668e-08, 0, 0.6, 0, -5.2453668e-08, 0, -0.6, 0, 0, -2.3900175)
+
+[node name="Door" parent="Start" unique_id=124588464 node_paths=PackedStringArray("next_room") instance=ExtResource("4_y2ylq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, 0)
+next_room = NodePath("../../File 1")
