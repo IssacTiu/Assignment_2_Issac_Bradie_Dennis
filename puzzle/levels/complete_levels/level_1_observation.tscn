@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cp315iu0g8qb8"]
+
+[ext_resource type="PackedScene" uid="uid://bs5rv4t33r8jy" path="res://levels/level_building/room.tscn" id="1_s6rkv"]
+[ext_resource type="PackedScene" uid="uid://d3jj3cq71535q" path="res://levels/level_building/door.tscn" id="2_8vbk6"]
+[ext_resource type="PackedScene" uid="uid://pgy84lt0s8wp" path="res://interactables/frame_interactable.tscn" id="3_47gnn"]
+[ext_resource type="PackedScene" uid="uid://d2w8s288lpaov" path="res://levels/level_building/elevator.tscn" id="3_s6rkv"]
+[ext_resource type="PackedScene" uid="uid://sfil10bvgc5u" path="res://interactables/lock_interactable.tscn" id="4_8vbk6"]
+[ext_resource type="Texture2D" uid="uid://cj1443tosbd3w" path="res://images/add_1.png" id="4_16gqx"]
+[ext_resource type="PackedScene" uid="uid://wdixh6tjy2yr" path="res://model assets/Bench.glb" id="4_xgero"]
+[ext_resource type="PackedScene" uid="uid://b6x4qoyluvupa" path="res://model assets/Plant.glb" id="5_16gqx"]
+[ext_resource type="Texture2D" uid="uid://dix0s6p6661lf" path="res://images/add_2.png" id="5_xrgtb"]
+[ext_resource type="Texture2D" uid="uid://b237foncer75n" path="res://images/mulitply_2.png" id="6_rq557"]
+[ext_resource type="Texture2D" uid="uid://bsbycgo5d1vq6" path="res://images/mulitply_1.png" id="7_ueb7y"]
+
+[node name="Level1Observation" type="Node" unique_id=794416274]
+
+[node name="Lights" parent="." unique_id=1295871121 instance=ExtResource("1_s6rkv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="Door" parent="Lights" unique_id=687976286 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 3)
+next_room = NodePath("../../Sculpture")
+
+[node name="Sculpture" parent="." unique_id=755369398 instance=ExtResource("1_s6rkv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="Door" parent="Sculpture" unique_id=432979439 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 3)
+next_room = NodePath("../../Painting")
+
+[node name="Door2" parent="Sculpture" unique_id=792660461 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+next_room = NodePath("../../Lights")
+
+[node name="Painting" parent="." unique_id=1962482790 instance=ExtResource("1_s6rkv")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, -6.0021005)
+
+[node name="Door" parent="Painting" unique_id=384805128 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
+transform = Transform3D(1, 0, 2.842171e-14, 0, 1, 0, -2.842171e-14, 0, 1, -7.1549266e-08, 1, -3)
+next_room = NodePath("../../Start")
+
+[node name="Door2" parent="Painting" unique_id=1719131017 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.529873e-07, 1, 2.9999995)
+next_room = NodePath("../../Sculpture")
+
+[node name="FrameInteractable" parent="Painting" unique_id=1328015590 instance=ExtResource("3_47gnn")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 2.9, 1.7, -1.5)
+
+[node name="Sprite3D" type="Sprite3D" parent="Painting/FrameInteractable" unique_id=120546006]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0.04)
+texture = ExtResource("4_16gqx")
+
+[node name="FrameInteractable2" parent="Painting" unique_id=1177960741 instance=ExtResource("3_47gnn")]
+transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 2.9, 1.7, 1.5)
+
+[node name="Sprite3D" type="Sprite3D" parent="Painting/FrameInteractable2" unique_id=2063548718]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0.04)
+texture = ExtResource("5_xrgtb")
+
+[node name="FrameInteractable3" parent="Painting" unique_id=1399536825 instance=ExtResource("3_47gnn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.9, 1.7, -1.499999)
+
+[node name="Sprite3D" type="Sprite3D" parent="Painting/FrameInteractable3" unique_id=826810525]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0.04)
+texture = ExtResource("6_rq557")
+
+[node name="FrameInteractable4" parent="Painting" unique_id=16793314 instance=ExtResource("3_47gnn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.9, 1.7, 1.500001)
+
+[node name="Sprite3D" type="Sprite3D" parent="Painting/FrameInteractable4" unique_id=221424017]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0.04)
+texture = ExtResource("7_ueb7y")
+
+[node name="Decor" type="Node3D" parent="Painting" unique_id=1381275643]
+
+[node name="Bench" parent="Painting/Decor" unique_id=3653314 instance=ExtResource("4_xgero")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, -0.42756623, 0, 0.7999997)
+
+[node name="Bench2" parent="Painting/Decor" unique_id=416420820 instance=ExtResource("4_xgero")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, 0.45, 0, 0.8)
+
+[node name="Bench3" parent="Painting/Decor" unique_id=4210086 instance=ExtResource("4_xgero")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, -0.42756623, 0, -0.8000002)
+
+[node name="Bench4" parent="Painting/Decor" unique_id=1819031360 instance=ExtResource("4_xgero")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, 0.45, 0, -0.8)
+
+[node name="Plant" parent="Painting/Decor" unique_id=1047268971 instance=ExtResource("5_16gqx")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -2.6, 0, 0)
+
+[node name="Plant2" parent="Painting/Decor" unique_id=1908994056 instance=ExtResource("5_16gqx")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.6, 0, 0)
+
+[node name="Start" parent="." unique_id=1517077276 instance=ExtResource("1_s6rkv")]
+level_start = true
+
+[node name="Door" parent="Start" unique_id=2094539453 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+next_room = NodePath("../../Painting")
+
+[node name="Elevator" parent="Start" unique_id=895945488 instance=ExtResource("3_s6rkv")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 3)
+
+[node name="LockInteractable" parent="Start" unique_id=606038712 instance=ExtResource("4_8vbk6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.506, 2.9)
+
+[node name="LockObject" parent="Start/LockInteractable" index="2" unique_id=418325466]
+answer = "729628"
+
+[editable path="Start/LockInteractable"]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d2w8s288lpaov"]
+
+[ext_resource type="PackedScene" uid="uid://0g6chrxvhxgx" path="res://model assets/Door_Frame.glb" id="1_0vgmi"]
+[ext_resource type="Texture2D" uid="uid://dsdrs55ag13id" path="res://images/elevator_door.png" id="2_xwggc"]
+
+[node name="Elevator" type="Node3D" unique_id=895945488]
+
+[node name="Door_Frame" parent="." unique_id=437621603 instance=ExtResource("1_0vgmi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Door_Frame" unique_id=1610596892]
+transform = Transform3D(0.45, 0, 0, 0, 0.6, 0, 0, 0, 0.5, 0, 0, 0.01)
+texture = ExtResource("2_xwggc")

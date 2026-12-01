@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bak1fk4r1sbm0"]
+
+[ext_resource type="Script" uid="uid://cd2jylwm07qug" path="res://Autoloads/ui.gd" id="1_q0ete"]
+
+[node name="UI" type="Control" unique_id=177761239]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q0ete")

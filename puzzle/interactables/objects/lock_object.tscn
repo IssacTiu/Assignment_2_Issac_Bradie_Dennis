@@ -1,0 +1,368 @@
+[gd_scene format=3 uid="uid://ci53kgeb1sq83"]
+
+[ext_resource type="PackedScene" uid="uid://dbi16kbxebhra" path="res://interactables/objects/object.tscn" id="1_851ci"]
+[ext_resource type="PackedScene" uid="uid://cxey32j32p0oy" path="res://model assets/Lock.glb" id="2_rderk"]
+[ext_resource type="Script" uid="uid://bfh4tbkxl1uk5" path="res://interactables/objects/lock_object.gd" id="2_safep"]
+[ext_resource type="Texture2D" uid="uid://celo740p3tdh0" path="res://images/lcd_numbers/lcd_blank.png" id="4_u607o"]
+[ext_resource type="Texture2D" uid="uid://cxs8mit3fu5ci" path="res://images/lcd_numbers/lcd_h_line.png" id="5_0mmoo"]
+[ext_resource type="Texture2D" uid="uid://bvtbpidn3cw0w" path="res://images/lcd_numbers/lcd_1.png" id="5_jgqfv"]
+[ext_resource type="Texture2D" uid="uid://r02bg5d2afiv" path="res://images/lcd_numbers/lcd_2.png" id="6_0mmoo"]
+[ext_resource type="Texture2D" uid="uid://c0nrkl2b2redg" path="res://images/lcd_numbers/lcd_button_border.png" id="6_1kp7n"]
+[ext_resource type="Texture2D" uid="uid://blelfy7y11j4x" path="res://images/lcd_numbers/lcd_3.png" id="7_1kp7n"]
+[ext_resource type="Texture2D" uid="uid://cq4hah7pufa3" path="res://images/lcd_numbers/lcd_4.png" id="8_5my0v"]
+[ext_resource type="Texture2D" uid="uid://dibknn2imlitf" path="res://images/lcd_numbers/lcd_5.png" id="9_8w35b"]
+[ext_resource type="Texture2D" uid="uid://ddckmkg34c1ie" path="res://images/lcd_numbers/lcd_6.png" id="10_n03w1"]
+[ext_resource type="Texture2D" uid="uid://ci7puqtf61low" path="res://images/lcd_numbers/lcd_7.png" id="11_t6o1s"]
+[ext_resource type="Texture2D" uid="uid://boegogd65my0n" path="res://images/lcd_numbers/lcd_8.png" id="12_nwnfa"]
+[ext_resource type="Texture2D" uid="uid://c6tvqofin3ma6" path="res://images/lcd_numbers/lcd_9.png" id="13_ys1fx"]
+[ext_resource type="Texture2D" uid="uid://c8nbgp4ubd8ms" path="res://images/lcd_numbers/lcd_0.png" id="14_ratv1"]
+[ext_resource type="Texture2D" uid="uid://c7b2xdkobj588" path="res://images/lcd_numbers/lcd_C.png" id="15_pn363"]
+[ext_resource type="Texture2D" uid="uid://d4h8yp2r7d8wj" path="res://images/lcd_numbers/lcd_E.png" id="16_hsnec"]
+
+[node name="LockObject" unique_id=418325466 instance=ExtResource("1_851ci")]
+script = ExtResource("2_safep")
+answer = ""
+
+[node name="InputTarget" parent="." index="0" unique_id=1962130368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.3, 0)
+
+[node name="CamTarget" parent="." index="1" unique_id=514245999]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 0, 0)
+
+[node name="NumPadTarget" type="Node3D" parent="." index="2" unique_id=737828015]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03775823, 0, 0)
+
+[node name="Lock" parent="." index="3" unique_id=2069415407 instance=ExtResource("2_rderk")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="NumPad" type="Control" parent="." index="4" unique_id=2052213423]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NumPad" index="0" unique_id=1308666342]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NumPad/VBoxContainer" index="0" unique_id=882832859]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="Digit0" type="TextureRect" parent="NumPad/VBoxContainer/HBoxContainer" index="0" unique_id=1788755800]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_u607o")
+
+[node name="Digit1" type="TextureRect" parent="NumPad/VBoxContainer/HBoxContainer" index="1" unique_id=1155861553]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_u607o")
+
+[node name="Digit2" type="TextureRect" parent="NumPad/VBoxContainer/HBoxContainer" index="2" unique_id=778470334]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_u607o")
+
+[node name="Digit3" type="TextureRect" parent="NumPad/VBoxContainer/HBoxContainer" index="3" unique_id=1168179478]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_u607o")
+
+[node name="Digit4" type="TextureRect" parent="NumPad/VBoxContainer/HBoxContainer" index="4" unique_id=320107990]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_u607o")
+
+[node name="Digit5" type="TextureRect" parent="NumPad/VBoxContainer/HBoxContainer" index="5" unique_id=255909249]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_u607o")
+
+[node name="TextureRect" type="TextureRect" parent="NumPad/VBoxContainer" index="1" unique_id=608052076]
+layout_mode = 2
+texture = ExtResource("5_0mmoo")
+
+[node name="GridContainer" type="GridContainer" parent="NumPad/VBoxContainer" index="2" unique_id=909632899]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 6
+
+[node name="ButtonBorder1" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="0" unique_id=958386192]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="1" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder1" index="0" unique_id=924977775]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("5_jgqfv")
+
+[node name="ButtonBorder2" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="1" unique_id=497015992]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="2" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder2" index="0" unique_id=1426773539]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_0mmoo")
+
+[node name="ButtonBorder3" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="2" unique_id=1615611453]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="3" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder3" index="0" unique_id=1577387542]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_1kp7n")
+
+[node name="ButtonBorder4" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="3" unique_id=2124211350]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="4" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder4" index="0" unique_id=1787907380]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("8_5my0v")
+
+[node name="ButtonBorder5" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="4" unique_id=1918707130]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="5" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder5" index="0" unique_id=383554629]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("9_8w35b")
+
+[node name="ButtonBorder6" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="5" unique_id=2041683941]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="6" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder6" index="0" unique_id=2027580915]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("10_n03w1")
+
+[node name="ButtonBorder7" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="6" unique_id=685397167]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="7" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder7" index="0" unique_id=540649929]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("11_t6o1s")
+
+[node name="ButtonBorder8" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="7" unique_id=2013393617]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="8" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder8" index="0" unique_id=2002359392]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("12_nwnfa")
+
+[node name="ButtonBorder9" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="8" unique_id=912984193]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="9" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder9" index="0" unique_id=1586917587]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("13_ys1fx")
+
+[node name="ButtonBorder10" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="9" unique_id=891391588]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="0" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder10" index="0" unique_id=1493305355]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("14_ratv1")
+
+[node name="ButtonBorder11" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="10" unique_id=105603668]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="Clear" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder11" index="0" unique_id=1641293866]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("15_pn363")
+
+[node name="ButtonBorder12" type="TextureRect" parent="NumPad/VBoxContainer/GridContainer" index="11" unique_id=840125082]
+layout_mode = 2
+texture = ExtResource("6_1kp7n")
+
+[node name="Enter" type="TextureButton" parent="NumPad/VBoxContainer/GridContainer/ButtonBorder12" index="0" unique_id=1532236180]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -39.0
+offset_right = 18.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("16_hsnec")
+
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder1/1" to="." method="_on_texture_button_1_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder2/2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder3/3" to="." method="_on_texture_button_3_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder4/4" to="." method="_on_texture_button_4_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder5/5" to="." method="_on_texture_button_5_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder6/6" to="." method="_on_texture_button_6_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder7/7" to="." method="_on_texture_button_7_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder8/8" to="." method="_on_texture_button_8_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder9/9" to="." method="_on_texture_button_9_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder10/0" to="." method="_on_texture_button_0_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder11/Clear" to="." method="_on_texture_button_clear_pressed"]
+[connection signal="pressed" from="NumPad/VBoxContainer/GridContainer/ButtonBorder12/Enter" to="." method="_on_texture_button_enter_pressed"]
