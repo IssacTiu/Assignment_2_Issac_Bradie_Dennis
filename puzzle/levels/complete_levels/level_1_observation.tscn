@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bs5rv4t33r8jy" path="res://levels/level_building/room.tscn" id="1_s6rkv"]
 [ext_resource type="PackedScene" uid="uid://d3jj3cq71535q" path="res://levels/level_building/door.tscn" id="2_8vbk6"]
 [ext_resource type="PackedScene" uid="uid://pgy84lt0s8wp" path="res://interactables/frame_interactable.tscn" id="3_47gnn"]
+[ext_resource type="PackedScene" uid="uid://cbknvrxbm7oiu" path="res://interactables/sculpture_interactable.tscn" id="3_rq557"]
 [ext_resource type="PackedScene" uid="uid://d2w8s288lpaov" path="res://levels/level_building/elevator.tscn" id="3_s6rkv"]
 [ext_resource type="PackedScene" uid="uid://sfil10bvgc5u" path="res://interactables/lock_interactable.tscn" id="4_8vbk6"]
 [ext_resource type="Texture2D" uid="uid://cj1443tosbd3w" path="res://images/add_1.png" id="4_16gqx"]
@@ -31,6 +32,8 @@ next_room = NodePath("../../Painting")
 [node name="Door2" parent="Sculpture" unique_id=792660461 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
 next_room = NodePath("../../Lights")
+
+[node name="SculptureInteractable" parent="Sculpture" unique_id=2110855236 instance=ExtResource("3_rq557")]
 
 [node name="Painting" parent="." unique_id=1962482790 instance=ExtResource("1_s6rkv")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, -6.0021005)
@@ -107,4 +110,5 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1
 [node name="LockObject" parent="Start/LockInteractable" index="2" unique_id=418325466]
 answer = "729628"
 
+[editable path="Sculpture"]
 [editable path="Start/LockInteractable"]
