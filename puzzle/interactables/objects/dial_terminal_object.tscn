@@ -49,7 +49,7 @@ transform = Transform3D(1.0000005, 3.7350567e-10, -8.74212e-08, -3.734879e-10, -
 
 [node name="RedDial" parent="Terminal/Sprite3D/DialPivot" index="0" unique_id=1531024992 instance=ExtResource("4_bakxi")]
 unique_name_in_owner = true
-transform = Transform3D(0.19499983, 0, 0, 0, 0.19499986, 0, 0, 0, 0.19499992, 0, 0, 0)
+transform = Transform3D(0.1378857, 0.13788572, 0, -0.1378857, 0.13788572, 0, 0, 0, 0.19499992, 0, 0, 0)
 
 [node name="dial" parent="Terminal/Sprite3D/DialPivot/RedDial" index="0" unique_id=123230613]
 surface_material_override/0 = SubResource("StandardMaterial3D_72ljf")
@@ -65,7 +65,7 @@ transform = Transform3D(1.0000005, 3.735039e-10, -8.74212e-08, -3.7349146e-10, -
 
 [node name="GreenDial" parent="Terminal/Sprite3D/DialPivot2" index="0" unique_id=936971225 instance=ExtResource("4_bakxi")]
 unique_name_in_owner = true
-transform = Transform3D(0.19499983, 0, 0, 0, 0.19499986, 0, 0, 0, 0.19499992, 0, 0, 0)
+transform = Transform3D(0.1378857, -0.13788572, 0, 0.1378857, 0.13788572, 0, 0, 0, 0.19499992, 0, 0, 0)
 
 [node name="dial" parent="Terminal/Sprite3D/DialPivot2/GreenDial" index="0" unique_id=123230613]
 surface_material_override/0 = SubResource("StandardMaterial3D_tyov5")
@@ -81,7 +81,7 @@ transform = Transform3D(1.0000005, 3.7350567e-10, -8.74212e-08, -3.734879e-10, -
 
 [node name="BlueDial" parent="Terminal/Sprite3D/DialPivot3" index="0" unique_id=1832951938 instance=ExtResource("4_bakxi")]
 unique_name_in_owner = true
-transform = Transform3D(0.19499983, 0, 0, 0, 0.19499986, 0, 0, 0, 0.19499992, 0, 0, 0)
+transform = Transform3D(-8.523713e-09, -0.19499986, 0, 0.19499983, -8.523714e-09, 0, 0, 0, 0.19499992, 0, 0, 0)
 
 [node name="dial" parent="Terminal/Sprite3D/DialPivot3/BlueDial" index="0" unique_id=123230613]
 surface_material_override/0 = SubResource("StandardMaterial3D_nhd8e")

@@ -6,11 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://cbknvrxbm7oiu" path="res://interactables/sculpture_interactable.tscn" id="3_rq557"]
 [ext_resource type="PackedScene" uid="uid://d2w8s288lpaov" path="res://levels/level_building/elevator.tscn" id="3_s6rkv"]
 [ext_resource type="PackedScene" uid="uid://d2yr80sjtv7xy" path="res://interactables/dial_terminal_interactable.tscn" id="3_ueb7y"]
+[ext_resource type="Texture2D" uid="uid://i4jq3dfue54j" path="res://images/light_puzzle_red.png" id="4_7jnd3"]
 [ext_resource type="PackedScene" uid="uid://sfil10bvgc5u" path="res://interactables/lock_interactable.tscn" id="4_8vbk6"]
 [ext_resource type="Texture2D" uid="uid://cj1443tosbd3w" path="res://images/add_1.png" id="4_16gqx"]
 [ext_resource type="PackedScene" uid="uid://wdixh6tjy2yr" path="res://model assets/Bench.glb" id="4_xgero"]
 [ext_resource type="PackedScene" uid="uid://b6x4qoyluvupa" path="res://model assets/Plant.glb" id="5_16gqx"]
+[ext_resource type="Texture2D" uid="uid://cudepkaox4x1l" path="res://images/light_puzzle_green.png" id="5_aqymu"]
 [ext_resource type="Texture2D" uid="uid://dix0s6p6661lf" path="res://images/add_2.png" id="5_xrgtb"]
+[ext_resource type="Texture2D" uid="uid://d2ekcxxxhfqeg" path="res://images/light_puzzle_blue.png" id="6_lbl3f"]
 [ext_resource type="Texture2D" uid="uid://b237foncer75n" path="res://images/mulitply_2.png" id="6_rq557"]
 [ext_resource type="Texture2D" uid="uid://bsbycgo5d1vq6" path="res://images/mulitply_1.png" id="7_ueb7y"]
 
@@ -19,12 +22,46 @@
 [node name="Lights" parent="." unique_id=1295871121 instance=ExtResource("1_s6rkv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
 
+[node name="OmniLight3D" parent="Lights" index="1" unique_id=1023265941]
+light_energy = 0.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+omni_range = 0.0
+
 [node name="Door" parent="Lights" unique_id=687976286 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 3)
 next_room = NodePath("../../Sculpture")
 
 [node name="DialTerminalInteractable" parent="Lights" unique_id=667150479 instance=ExtResource("3_ueb7y")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 1.2120895)
+
+[node name="DialTerminalObject" parent="Lights/DialTerminalInteractable" index="2" unique_id=418325466 node_paths=PackedStringArray("lights")]
+lights = [NodePath("../../RedLight"), NodePath("../../GreenLight"), NodePath("../../BlueLight")]
+
+[node name="RedLight" type="SpotLight3D" parent="Lights" unique_id=652751226]
+transform = Transform3D(1, 0, 0, 0, 0.97993374, 0.19932348, 0, -0.19932348, 0.97993374, 0, 2.5240388, 0.002155304)
+light_energy = 20.0
+light_projector = ExtResource("4_7jnd3")
+shadow_enabled = true
+spot_range = 5.046
+spot_angle = 18.0
+
+[node name="GreenLight" type="SpotLight3D" parent="Lights" unique_id=624815176]
+transform = Transform3D(1, 0, 0, 0, 0.97993374, 0.19932348, 0, -0.19932348, 0.97993374, 0, 2.5240388, 0.002155304)
+light_energy = 20.0
+light_projector = ExtResource("5_aqymu")
+shadow_enabled = true
+spot_range = 5.046
+spot_angle = 18.0
+
+[node name="BlueLight" type="SpotLight3D" parent="Lights" unique_id=1746773880]
+transform = Transform3D(1, 0, 0, 0, 0.97993374, 0.19932348, 0, -0.19932348, 0.97993374, 0, 2.5240388, 0.002155304)
+light_energy = 20.0
+light_projector = ExtResource("6_lbl3f")
+shadow_enabled = true
+spot_range = 5.046
+spot_angle = 18.0
 
 [node name="Sculpture" parent="." unique_id=755369398 instance=ExtResource("1_s6rkv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
@@ -149,4 +186,6 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1
 [node name="LockObject" parent="Start/LockInteractable" index="2" unique_id=418325466]
 answer = "729628"
 
+[editable path="Lights"]
+[editable path="Lights/DialTerminalInteractable"]
 [editable path="Start/LockInteractable"]

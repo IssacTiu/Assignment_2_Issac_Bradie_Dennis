@@ -1,6 +1,6 @@
 extends InteractableObject
 
-@export var lights: Array[Sprite3D]
+@export var lights: Array[SpotLight3D]
 @export var sensitivity := 0.01
 @export var spin_axis = Vector3.BACK
 
@@ -9,7 +9,7 @@ var dragging := false
 var locked := false
 
 @onready var dials = [%RedDial, %GreenDial, %BlueDial]
-
+  
 func _ready() -> void:
 	for dial in dials:
 		var area := dial.get_node("Area3D") as Area3D
@@ -19,6 +19,7 @@ func _physics_process(_delta: float) -> void:
 	if Camera.state == Camera.State.LOCKED and NavigationManager.current_room == get_parent().get_parent():
 		locked = true
 	else: locked = false
+	sync_lights()
 
 func _on_dial_input(_camera: Camera3D, event: InputEvent,
 		_event_position: Vector3, _normal: Vector3, _shape_idx: int,
@@ -42,6 +43,10 @@ func _input(event: InputEvent) -> void:
 			active_dial = null
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-
 func trigger_event() -> void:
 	Camera.move_to_transform(get_cam_target())
+
+func sync_lights() -> void:
+	lights[0].rotation.z = dials[0].rotation.z
+	lights[1].rotation.z = dials[1].rotation.z
+	lights[2].rotation.z = dials[2].rotation.z
