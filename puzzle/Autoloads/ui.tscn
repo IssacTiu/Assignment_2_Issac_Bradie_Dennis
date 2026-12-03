@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bak1fk4r1sbm0"]
 
 [ext_resource type="Script" uid="uid://cd2jylwm07qug" path="res://Autoloads/ui.gd" id="1_q0ete"]
+[ext_resource type="PackedScene" uid="uid://cn1hfr36k7bf3" path="res://effects/cel_shading.tscn" id="2_71r5u"]
+[ext_resource type="Texture2D" uid="uid://ccfrnwik3csni" path="res://images/title_screen.png" id="3_t2j77"]
 
 [node name="UI" type="Control" unique_id=177761239]
 layout_mode = 3
@@ -10,3 +12,43 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q0ete")
+
+[node name="CellShadeFilter" parent="." unique_id=1208404622 instance=ExtResource("2_71r5u")]
+layout_mode = 0
+anchors_preset = 0
+
+[node name="MainMenu" type="Control" parent="." unique_id=1294769841]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="TextureRect" parent="MainMenu" unique_id=102021394]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_t2j77")
+
+[node name="CreditLabel" type="Label" parent="MainMenu" unique_id=1515351219]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -508.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Art:
+     Issac Tiu
+     Dennis Quan
+Programming:
+     Bradie Jensen
+     Issac Tiu
+Puzzle Design:
+	Issac Tiu"
+vertical_alignment = 1
