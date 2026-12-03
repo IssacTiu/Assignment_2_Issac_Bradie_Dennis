@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d3jj3cq71535q"]
 
 [ext_resource type="Script" uid="uid://cphapv1af2kba" path="res://levels/level_building/door.gd" id="1_ba8gm"]
+[ext_resource type="PackedScene" uid="uid://0g6chrxvhxgx" path="res://model assets/Door_Frame.glb" id="2_th4kg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6j6q"]
 albedo_color = Color(0, 0, 0, 1)
@@ -60,5 +61,8 @@ mesh = SubResource("PlaneMesh_1hrom")
 transform = Transform3D(-0.25, 0, 0, 0, 1, 0, 0, 0, -0.25, 0, -1, -0.5)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_n6j6q")
+
+[node name="Door_Frame" parent="." unique_id=437621603 instance=ExtResource("2_th4kg")]
+transform = Transform3D(1, 0, 0, 0, 0.805, 0, 0, 0, 1, 0, 0, 0)
 
 [connection signal="pressed" from="InputPivot/ClickArea" to="." method="_on_click_area_pressed"]

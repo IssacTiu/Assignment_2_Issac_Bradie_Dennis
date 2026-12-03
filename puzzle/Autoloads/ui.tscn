@@ -16,6 +16,10 @@ script = ExtResource("1_q0ete")
 [node name="CellShadeFilter" parent="." unique_id=1208404622 instance=ExtResource("2_71r5u")]
 layout_mode = 0
 anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="MainMenu" type="Control" parent="." unique_id=1294769841]
 layout_mode = 1
@@ -38,7 +42,7 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -508.0
+offset_left = -545.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -50,5 +54,20 @@ Programming:
      Bradie Jensen
      Issac Tiu
 Puzzle Design:
-	Issac Tiu"
+	     Issac Tiu"
 vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=722310739]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 8.0
+offset_bottom = 16.0
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MainMenu/VBoxContainer" unique_id=1394613795]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 36
