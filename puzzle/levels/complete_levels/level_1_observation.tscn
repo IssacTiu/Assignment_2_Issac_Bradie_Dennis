@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://pgy84lt0s8wp" path="res://interactables/frame_interactable.tscn" id="3_47gnn"]
 [ext_resource type="PackedScene" uid="uid://cbknvrxbm7oiu" path="res://interactables/sculpture_interactable.tscn" id="3_rq557"]
 [ext_resource type="PackedScene" uid="uid://d2w8s288lpaov" path="res://levels/level_building/elevator.tscn" id="3_s6rkv"]
+[ext_resource type="PackedScene" uid="uid://d2yr80sjtv7xy" path="res://interactables/dial_terminal_interactable.tscn" id="3_ueb7y"]
 [ext_resource type="PackedScene" uid="uid://sfil10bvgc5u" path="res://interactables/lock_interactable.tscn" id="4_8vbk6"]
 [ext_resource type="Texture2D" uid="uid://cj1443tosbd3w" path="res://images/add_1.png" id="4_16gqx"]
 [ext_resource type="PackedScene" uid="uid://wdixh6tjy2yr" path="res://model assets/Bench.glb" id="4_xgero"]
@@ -21,6 +22,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
 [node name="Door" parent="Lights" unique_id=687976286 node_paths=PackedStringArray("next_room") instance=ExtResource("2_8vbk6")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, 3)
 next_room = NodePath("../../Sculpture")
+
+[node name="DialTerminalInteractable" parent="Lights" unique_id=667150479 instance=ExtResource("3_ueb7y")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 1.2120895)
 
 [node name="Sculpture" parent="." unique_id=755369398 instance=ExtResource("1_s6rkv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)

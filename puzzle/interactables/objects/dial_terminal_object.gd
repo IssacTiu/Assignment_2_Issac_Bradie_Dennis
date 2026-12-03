@@ -1,11 +1,47 @@
 extends InteractableObject
 
+@export var lights: Array[Sprite3D]
+@export var sensitivity := 0.01
+@export var spin_axis = Vector3.BACK
+
+var active_dial: Node3D = null
+var dragging := false
+var locked := false
+
+@onready var dials = [%RedDial, %GreenDial, %BlueDial]
+
+func _ready() -> void:
+	for dial in dials:
+		var area := dial.get_node("Area3D") as Area3D
+		area.input_event.connect(_on_dial_input.bind(dial))
+
 func _physics_process(_delta: float) -> void:
 	if Camera.state == Camera.State.LOCKED and NavigationManager.current_room == get_parent().get_parent():
-		handle_input()
+		locked = true
+	else: locked = false
 
-func handle_input() -> void:
-	pass
+func _on_dial_input(_camera: Camera3D, event: InputEvent,
+		_event_position: Vector3, _normal: Vector3, _shape_idx: int,
+		dial: Node3D) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		dragging = event.pressed
+		active_dial = dial if event.pressed else null
+		if dragging:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _input(event: InputEvent) -> void:
+	if locked:
+		if not dragging or active_dial == null:
+			return
+		if event is InputEventMouseMotion:
+			var delta: float = event.relative.x * sensitivity
+			active_dial.rotate_object_local(spin_axis, delta)
+		elif event is InputEventMouseButton \
+				and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			dragging = false
+			active_dial = null
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 
 func trigger_event() -> void:
 	Camera.move_to_transform(get_cam_target())
