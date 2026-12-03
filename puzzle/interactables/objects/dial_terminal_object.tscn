@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cya4b3ayk3c1a"]
+
+[ext_resource type="PackedScene" uid="uid://dbi16kbxebhra" path="res://interactables/objects/object.tscn" id="1_n4hq1"]
+[ext_resource type="Script" uid="uid://dmntynp6h26s8" path="res://interactables/objects/dial_terminal_object.gd" id="2_1k2kw"]
+[ext_resource type="PackedScene" uid="uid://c0cwlyhj7xp4r" path="res://model assets/Terminal.glb" id="3_jqye3"]
+[ext_resource type="PackedScene" uid="uid://cljkqnfra8hk3" path="res://model assets/Dial.glb" id="4_bakxi"]
+
+[sub_resource type="Gradient" id="Gradient_jqye3"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7os8u"]
+gradient = SubResource("Gradient_jqye3")
+width = 190
+height = 95
+fill = 3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bs48n"]
+radius = 0.9
+
+[node name="DialTerminalObject" unique_id=418325466 instance=ExtResource("1_n4hq1")]
+script = ExtResource("2_1k2kw")
+
+[node name="CamTarget" parent="." index="1" unique_id=514245999]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 0, 0)
+
+[node name="Terminal" parent="." index="2" unique_id=1668020413 instance=ExtResource("3_jqye3")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Terminal" index="1" unique_id=1712137834]
+transform = Transform3D(0.99999946, 3.995856e-08, -2.5991397e-08, -3.995857e-08, 0.4053856, -0.9141457, -2.599141e-08, 0.9141453, 0.40538532, 0.0059894086, 1.3268942, 0.017178416)
+texture = SubResource("GradientTexture2D_7os8u")
+
+[node name="DialPivot" type="Node3D" parent="Terminal/Sprite3D" index="0" unique_id=1100499865]
+transform = Transform3D(1.0000005, 3.7350567e-10, -8.74212e-08, -3.734879e-10, -0.9999637, -0.008544624, -8.7421206e-08, 0.008544654, -0.9999641, 0.5, 0.009, -0.02)
+
+[node name="RedDial" parent="Terminal/Sprite3D/DialPivot" index="0" unique_id=1531024992 instance=ExtResource("4_bakxi")]
+transform = Transform3D(0.19499983, 0, 0, 0, 0.19499986, 0, 0, 0, 0.19499992, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="Terminal/Sprite3D/DialPivot/RedDial" index="1" unique_id=1314504884]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terminal/Sprite3D/DialPivot/RedDial/Area3D" index="0" unique_id=1949468496]
+shape = SubResource("SphereShape3D_bs48n")
+debug_color = Color(0.89411765, 0, 0.78039217, 1)
+
+[node name="DialPivot2" type="Node3D" parent="Terminal/Sprite3D" index="1" unique_id=1385782994]
+transform = Transform3D(1.0000005, 3.735039e-10, -8.74212e-08, -3.7349146e-10, -0.9999637, -0.008544624, -8.7421206e-08, 0.008544654, -0.9999641, -1.3969839e-09, 0.008943915, -0.02016902)
+
+[node name="GreenDial" parent="Terminal/Sprite3D/DialPivot2" index="0" unique_id=936971225 instance=ExtResource("4_bakxi")]
+transform = Transform3D(0.19499983, 0, 0, 0, 0.19499986, 0, 0, 0, 0.19499992, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="Terminal/Sprite3D/DialPivot2/GreenDial" index="1" unique_id=138970062]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terminal/Sprite3D/DialPivot2/GreenDial/Area3D" index="0" unique_id=1071015529]
+shape = SubResource("SphereShape3D_bs48n")
+debug_color = Color(0.89411765, 0, 0.78039217, 1)
+
+[node name="DialPivot3" type="Node3D" parent="Terminal/Sprite3D" index="2" unique_id=1567458042]
+transform = Transform3D(1.0000005, 3.7350567e-10, -8.74212e-08, -3.734879e-10, -0.9999637, -0.008544624, -8.7421206e-08, 0.008544654, -0.9999641, -0.5, 0.009, -0.02)
+
+[node name="BlueDial" parent="Terminal/Sprite3D/DialPivot3" index="0" unique_id=1832951938 instance=ExtResource("4_bakxi")]
+transform = Transform3D(0.19499983, 0, 0, 0, 0.19499986, 0, 0, 0, 0.19499992, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="Terminal/Sprite3D/DialPivot3/BlueDial" index="1" unique_id=1499962776]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terminal/Sprite3D/DialPivot3/BlueDial/Area3D" index="0" unique_id=1900349202]
+shape = SubResource("SphereShape3D_bs48n")
+debug_color = Color(0.89411765, 0, 0.78039217, 1)

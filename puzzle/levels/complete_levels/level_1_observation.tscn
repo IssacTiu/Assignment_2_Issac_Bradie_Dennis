@@ -38,6 +38,38 @@ next_room = NodePath("../../Lights")
 [node name="SpotLight3D" type="SpotLight3D" parent="Sculpture" unique_id=836949150]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.96146, 0.9745677, 0)
 
+[node name="Decor" type="Node3D" parent="Sculpture" unique_id=805076010]
+
+[node name="Bench" parent="Sculpture/Decor" unique_id=3653314 instance=ExtResource("4_xgero")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, 2.5683908, 0, 0)
+
+[node name="Bench2" parent="Sculpture/Decor" unique_id=1681807230 instance=ExtResource("4_xgero")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, -2.5350356, 0, 0)
+
+[node name="Bench3" parent="Sculpture/Decor" unique_id=1187000029 instance=ExtResource("4_xgero")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.5, 0, -2.518)
+
+[node name="Bench4" parent="Sculpture/Decor" unique_id=1507218977 instance=ExtResource("4_xgero")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.5, 0, -2.518)
+
+[node name="Bench5" parent="Sculpture/Decor" unique_id=581082129 instance=ExtResource("4_xgero")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.5, 0, 2.4950047)
+
+[node name="Bench6" parent="Sculpture/Decor" unique_id=477752744 instance=ExtResource("4_xgero")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.5, 0, 2.4950047)
+
+[node name="Plant" parent="Sculpture/Decor" unique_id=1538664856 instance=ExtResource("5_16gqx")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -2.5350347, 0, 1.509346)
+
+[node name="Plant2" parent="Sculpture/Decor" unique_id=126625921 instance=ExtResource("5_16gqx")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -2.5350347, 0, -1.4759903)
+
+[node name="Plant3" parent="Sculpture/Decor" unique_id=1062214777 instance=ExtResource("5_16gqx")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.510017, 0, 1.509346)
+
+[node name="Plant4" parent="Sculpture/Decor" unique_id=91761108 instance=ExtResource("5_16gqx")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 2.510017, 0, -1.4759903)
+
 [node name="Painting" parent="." unique_id=1962482790 instance=ExtResource("1_s6rkv")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, -6.0021005)
 
@@ -79,7 +111,7 @@ texture = ExtResource("7_ueb7y")
 
 [node name="Decor" type="Node3D" parent="Painting" unique_id=1381275643]
 
-[node name="Bench" parent="Painting/Decor" unique_id=3653314 instance=ExtResource("4_xgero")]
+[node name="Bench" parent="Painting/Decor" unique_id=394383483 instance=ExtResource("4_xgero")]
 transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, -0.42756623, 0, 0.7999997)
 
 [node name="Bench2" parent="Painting/Decor" unique_id=416420820 instance=ExtResource("4_xgero")]
