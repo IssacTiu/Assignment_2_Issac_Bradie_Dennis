@@ -19,6 +19,7 @@ config/icon="uid://c8nbgp4ubd8ms"
 
 NavigationManager="*uid://c1f0sy27tllhm"
 Camera="*uid://ggjca808trlf"
+Ui="*uid://bak1fk4r1sbm0"
 
 [display]
 

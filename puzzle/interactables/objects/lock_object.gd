@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 	%InputPivot.position = cam.unproject_position(target)
 
 func correct_answer() -> void:
-	print("you fuckin did it bud")
+	Ui.level_complete()
 
 func enter_num(n: int) -> void:
 	if attempt_pointer < 6:
