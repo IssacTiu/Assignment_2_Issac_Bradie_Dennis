@@ -4,10 +4,7 @@ var sculpture_scale := Vector3(0.3,0.3,0.3)
 @onready var sculpture: Node3D = $Sculpture
 @onready var sculpture_target = Node3D.new()
 
-func _ready() -> void:
-	Camera.cam_returning.connect(reset_rot)
-
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Camera.state == Camera.State.LOCKED and NavigationManager.current_room == get_parent().get_parent():
 		handle_input()
 	if sculpture.rotation != sculpture_target.rotation:
@@ -24,9 +21,6 @@ func handle_input() -> void:
 			sculpture_target.rotate_y(deg_to_rad(-45))
 		if Input.is_action_just_pressed("rotate_right"):
 			sculpture_target.rotate_y(deg_to_rad(45))
-
-func reset_rot() -> void:
-	sculpture.rotation = Vector3(0,0,0)
 
 func trigger_event() -> void:
 	Camera.move_to_transform(get_cam_target())

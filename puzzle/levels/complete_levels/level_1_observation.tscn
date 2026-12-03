@@ -35,6 +35,9 @@ next_room = NodePath("../../Lights")
 
 [node name="SculptureInteractable" parent="Sculpture" unique_id=2110855236 instance=ExtResource("3_rq557")]
 
+[node name="SpotLight3D" type="SpotLight3D" parent="Sculpture" unique_id=836949150]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.96146, 0.9745677, 0)
+
 [node name="Painting" parent="." unique_id=1962482790 instance=ExtResource("1_s6rkv")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, -6.0021005)
 
@@ -110,5 +113,4 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1
 [node name="LockObject" parent="Start/LockInteractable" index="2" unique_id=418325466]
 answer = "729628"
 
-[editable path="Sculpture"]
 [editable path="Start/LockInteractable"]
