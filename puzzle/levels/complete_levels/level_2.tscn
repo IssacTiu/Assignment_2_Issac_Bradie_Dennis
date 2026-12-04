@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b4s11tjiln005"]
 
 [ext_resource type="PackedScene" uid="uid://bs5rv4t33r8jy" path="res://levels/level_building/room.tscn" id="1_qde5p"]
-[ext_resource type="PackedScene" uid="uid://c0cwlyhj7xp4r" path="res://model assets/Terminal.glb" id="2_x3ssn"]
 [ext_resource type="Texture2D" uid="uid://o2i65g115ie7" path="res://images/level_2_solutions/floor_2_shape.png" id="3_40eoa"]
 [ext_resource type="PackedScene" uid="uid://ctmutyg6576re" path="res://interactables/cabinet_interactable.tscn" id="3_y2ylq"]
 [ext_resource type="PackedScene" uid="uid://d3jj3cq71535q" path="res://levels/level_building/door.tscn" id="4_y2ylq"]
 [ext_resource type="Texture2D" uid="uid://dbkxn5hqiq1a0" path="res://images/level_2_solutions/floor_1_shape.png" id="6_hrmnv"]
 [ext_resource type="PackedScene" uid="uid://dwr0sqtmmbjdq" path="res://levels/level_building/ladder.tscn" id="6_of15y"]
 [ext_resource type="Texture2D" uid="uid://c11dq08emm835" path="res://images/level_2_solutions/floor_3_shape.png" id="7_40eoa"]
+[ext_resource type="PackedScene" uid="uid://crywq1wxx52xs" path="res://interactables/terminal_interactable.tscn" id="8_40eoa"]
 
 [node name="Level" type="Node" unique_id=908179054]
 
@@ -215,8 +215,8 @@ next_room = NodePath("../../File 2")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 level_start = true
 
-[node name="Terminal" parent="Start" unique_id=2108467538 instance=ExtResource("2_x3ssn")]
-transform = Transform3D(-0.6, 0, 5.2453668e-08, 0, 0.6, 0, -5.2453668e-08, 0, -0.6, 0, 0, -2.3900175)
+[node name="TerminalInteractable" parent="Start" unique_id=217859924 instance=ExtResource("8_40eoa")]
+transform = Transform3D(0.59999996, 0, -1.0490733e-07, 0, 0.59999996, 0, 1.0490733e-07, 0, 0.59999996, 0, 0, -2.3900175)
 
 [node name="Door" parent="Start" unique_id=124588464 node_paths=PackedStringArray("next_room") instance=ExtResource("4_y2ylq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, 0)
