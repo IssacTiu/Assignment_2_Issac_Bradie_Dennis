@@ -1,8 +1,17 @@
 [gd_scene format=3 uid="uid://bs5rv4t33r8jy"]
 
 [ext_resource type="Script" uid="uid://bc1elm6n7xelf" path="res://levels/level_building/room.gd" id="1_bisa2"]
+[ext_resource type="Texture2D" uid="uid://bk7riex3ia2hl" path="res://images/WallTexture.png" id="2_ku3rp"]
+[ext_resource type="Texture2D" uid="uid://bc63lm8oufuln" path="res://images/FloorTexture.png" id="3_vp4rw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hyacy"]
+albedo_texture = ExtResource("2_ku3rp")
+metallic_specular = 0.0
+uv1_scale = Vector3(14, 8, 1)
+uv1_offset = Vector3(-0.015, 0.98, 0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n6j6q"]
+material = SubResource("StandardMaterial3D_hyacy")
 flip_faces = true
 size = Vector3(6, 3, 6)
 
@@ -17,3 +26,7 @@ mesh = SubResource("BoxMesh_n6j6q")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1023265941]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5302176, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1894107787]
+transform = Transform3D(1.565, 0, 0, 0, -6.8408326e-08, 1.565, 0, -1.565, -6.8408326e-08, 0, 0.001, 0)
+texture = ExtResource("3_vp4rw")
