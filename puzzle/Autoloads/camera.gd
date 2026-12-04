@@ -1,5 +1,7 @@
 extends Node3D
 
+signal cam_locked
+signal cam_returning
 enum State { FOLLOW, MOVING_TO_LOCK, LOCKED, RETURNING }
 
 @export var rotate_delay = 0.1
@@ -35,9 +37,11 @@ func _physics_process(delta: float) -> void:
 			if _transforms_are_close(%Camera3D.global_transform, lock_transform):
 				%Camera3D.global_transform = lock_transform
 				state = State.LOCKED
+				emit_signal("cam_locked")
 		State.LOCKED:
 			if Input.is_action_just_pressed("escape"):
 				state = State.RETURNING
+				emit_signal("cam_returning")
 		State.RETURNING:
 			%Camera3D.global_transform = %Camera3D.global_transform.interpolate_with(travel_start, position_delay * delta * return_speed)
 			if _transforms_are_close(%Camera3D.global_transform, travel_start):

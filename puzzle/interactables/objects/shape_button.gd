@@ -18,9 +18,11 @@ func _process(delta: float) -> void:
 		1: texture_normal = triangle
 		2: texture_normal = pentagon
 		3: texture_normal = circle
+		
+func get_value() -> int:
+	return type
 
 func _on_pressed() -> void:
 	type += 1
 	if type > 3:
 		type = 0
-	print(type)
