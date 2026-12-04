@@ -10,15 +10,16 @@ config_version=5
 
 [application]
 
-config/name="Assignment_2"
+config/name="BLINK co"
 run/main_scene="uid://cp315iu0g8qb8"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://c8nbgp4ubd8ms"
 
 [autoload]
 
 NavigationManager="*uid://c1f0sy27tllhm"
 Camera="*uid://ggjca808trlf"
+Ui="*uid://bak1fk4r1sbm0"
 
 [display]
 

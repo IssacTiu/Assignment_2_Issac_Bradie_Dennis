@@ -8,14 +8,15 @@ var facing: bool
 var locked: bool
 
 func _physics_process(_delta: float) -> void:
-	facing = facing_normal.dot(get_viewport().get_camera_3d().project_ray_normal(%InputPivot.global_position)) > 0
-	if not facing:
-		%InputPivot.global_position = get_viewport().get_camera_3d().unproject_position(global_position)
-		%ClickArea.size.y = 131
-	else:
-		%InputPivot.global_position = get_viewport().get_camera_3d().unproject_position(%HiddenPosition.global_position)
-		%ClickArea.size.y = 65
-	%ClickArea.position = -%ClickArea.size/2
+	if Camera.is_following():
+		facing = facing_normal.dot(get_viewport().get_camera_3d().project_ray_normal(%InputPivot.global_position)) > 0
+		if not facing:
+			%InputPivot.global_position = get_viewport().get_camera_3d().unproject_position(global_position)
+			%ClickArea.size.y = 131
+		else:
+			%InputPivot.global_position = get_viewport().get_camera_3d().unproject_position(%HiddenPosition.global_position)
+			%ClickArea.size.y = 65
+		%ClickArea.position = -%ClickArea.size/2
 
 func unlock() -> void:
 	locked = false

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ccpyp3q05xdwm"]
+
+[ext_resource type="PackedScene" uid="uid://dbi16kbxebhra" path="res://interactables/objects/object.tscn" id="1_alk1n"]
+[ext_resource type="Script" uid="uid://cergd7d573uuo" path="res://interactables/objects/sculpture_object.gd" id="2_go8sv"]
+[ext_resource type="PackedScene" uid="uid://dsb7p18m8by0p" path="res://model assets/Sculpture.glb" id="3_jrrtx"]
+
+[node name="SculptureObject" unique_id=418325466 instance=ExtResource("1_alk1n")]
+script = ExtResource("2_go8sv")
+
+[node name="InputTarget" parent="." index="0" unique_id=1962130368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+
+[node name="CamTarget" parent="." index="1" unique_id=514245999]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, 0)
+
+[node name="Sculpture" parent="." index="2" unique_id=1734136986 instance=ExtResource("3_jrrtx")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
