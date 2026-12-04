@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://rtmtcc3i14cu"]
+
+[ext_resource type="PackedScene" uid="uid://dbi16kbxebhra" path="res://interactables/objects/object.tscn" id="1_7gx58"]
+[ext_resource type="Script" uid="uid://bgbx764owueqj" path="res://interactables/objects/cabinet_object.gd" id="2_ifhnb"]
+[ext_resource type="PackedScene" uid="uid://y3wpq1p55ur0" path="res://model assets/FileCabinet.glb" id="2_oibi4"]
+
+[node name="CabinetObject" unique_id=418325466 instance=ExtResource("1_7gx58")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("2_ifhnb")
+
+[node name="FileCabinet" parent="." index="0" unique_id=315343294 instance=ExtResource("2_oibi4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="InputTarget" parent="." index="1" unique_id=1962130368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41002557, 0.7349129, -1.3551648e-08)
+
+[node name="CamTarget" parent="." index="2" unique_id=514245999]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0.766, 0)
